@@ -66,7 +66,7 @@ footer{text-align:center;padding-block:24px;font-size:15px;color:var(--mut)}
 <g><path d="M112 320q-4-34 0-44h44q4 10 0 44z" fill="#221a8c"/><path d="M142 276h14q4 10 0 44h-14z" fill="#17115f"/><path d="M120 276V226l6-12 6 12v50z" fill="#95eed2"/><path d="M120 226l6-12 6 12z" fill="#17115f"/><path d="M137 276l10-56 9 2-8 54z" fill="#ffa3dc"/></g>
 <g><path d="M272 412l34-42q48-14 84 6 40-22 86-6l30 42q-62-14-114 4-54-18-120-4z" fill="#17115f"/><path d="M282 406l30-40q44-12 78 8l2 38q-50-16-110-6z" fill="#fff"/><path d="M390 374q38-20 80-8l26 40q-56-10-104 6z" fill="#f1ecff"/><path d="M322 378q30-6 54 5M314 389q34-6 62 5M408 384q26-10 54-6M410 395q30-10 62-5" fill="none" stroke="#8d84e0" stroke-width="3" stroke-linecap="round"/><path d="M430 398l62-52 8 9-62 51-13 3z" fill="#95eed2"/><path d="M430 398l8 8-13 3z" fill="#17115f"/><path d="M485 352l7-6 8 9-7 6z" fill="#ffa3dc"/></g>
 </svg></div></header>
-<a class="kayan" href="#iletisim" aria-label="Ataşehir’de özel ders. Ders iste"><svg id="kayan" aria-hidden="true"><path id="dalga" fill="none"/><text dy=".32em"><textPath id="kt" href="#dalga"></textPath></text></svg></a>
+<a class="kayan" href="#iletisim" aria-label="Boğaziçili 15 yıl deneyimli hocadan özel ders. Ders iste"><svg id="kayan" aria-hidden="true"><path id="dalga" fill="none"/><text dy=".32em"><textPath id="kt" href="#dalga"></textPath></text></svg></a>
 <main id="home">
 <section class="band two mint"><h2>Derste ne yaşıyorsanız, oradan başlarız</h2><div class="say"><p>Belki çocuğun sınıfın gerisinde kaldı ve ödevler her akşam tartışmaya dönüyor.</p><p>Belki evde her soruyu çözüyor ama sınavda donup kalıyor.</p><p>Belki de iyi gidiyor ve daha zor sorularla ilerlemek istiyor.</p><p><strong>Üçünde de ilk iş aynı: nerede olduğunu görmek ve oradan devam etmek.</strong></p></div></section>
 <section class="band navy mid"><h2>Neden birebir ders?</h2><ol class="three"><li><h3>Anlatım öğrenciye göre değişir</h3><p>Bir yol işe yaramadıysa başka bir yol deneriz: çizerek, örnekle ya da adım adım.</p></li><li><h3>Eksik, kaynağında kapanır</h3><p>Denklemde takılan bir öğrencinin asıl sorunu kesirler olabilir. Önce onu buluruz.</p></li><li><h3>Soru sormak kolaylaşır</h3><p>“Matematik kafam yok” diyen öğrenciyle önce güveni kurarız, işlem hızı arkasından gelir.</p></li></ol></section>
@@ -104,7 +104,7 @@ function route(){if(location.hash==='#iletisim'){history.replaceState(null,'',lo
  else if(b)B.innerHTML=`<div class="posts"><h1>Blog</h1>${POSTS.map(x=>card(x,'h2')).join('')}</div>`;
  if(b)scrollTo({top:0,behavior:'instant'});else if(k)$(k)?.scrollIntoView()}
 // Dalgalı kayan yazı. Metni buradan değiştir.
-const KAYAN='Ataşehir’de özel ders',K=$('kayan'),T=$('kt'),az=matchMedia('(prefers-reduced-motion:reduce)');
+const KAYAN='Boğaziçili 15 yıl deneyimli hocadan özel ders',K=$('kayan'),T=$('kt'),az=matchMedia('(prefers-reduced-motion:reduce)');
 let birim=0,kay=0,son0=0,dur=false;
 function dalga(){const w=K.clientWidth,h=K.clientHeight,b=Math.max(360,w/2.5),y=x=>(h/2+Math.sin(x/b*2*Math.PI)*h*.2).toFixed(1);if(!w)return;
  const ek=KAYAN+' \u00a0•\u00a0 ';T.textContent=ek;$('dalga').setAttribute('d','M0 '+h/2+'H9000');birim=T.getComputedTextLength();

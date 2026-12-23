@@ -1,4 +1,4 @@
-# Okul Çıkışı
+# Antikyol Özel Ders
 
 İlkokul, ortaokul ve lise öğrencilerine birebir özel ders için tek sayfalık web sitesi. Kurulum gerektirmez: `index.html` dosyasını tarayıcıda açman yeterli.
 

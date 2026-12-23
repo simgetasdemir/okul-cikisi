@@ -1,6 +1,6 @@
 # Antikyol Özel Ders
 
-İlkokul, ortaokul ve lise öğrencilerine birebir özel ders için tek sayfalık web sitesi. Kurulum gerektirmez: `index.html` dosyasını tarayıcıda açman yeterli.
+İlkokul, ortaokul ve lise öğrencilerine ve yetişkinlere matematik, İngilizce, Almanca ve felsefe özel dersi için tek sayfalık web sitesi. Kurulum gerektirmez: `index.html` dosyasını tarayıcıda açman yeterli.
 
 ## Nereden değiştirilir?
 

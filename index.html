@@ -19,7 +19,7 @@ h1,h2,h3{font-family:Jost,system-ui,sans-serif;line-height:1.12;margin:0;font-we
 .note{background:var(--pink);color:var(--navy);font-size:15px;padding:9px 16px;text-align:center}
 .fill{border-bottom:2px dashed currentColor;padding-inline:2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:4px 20px;flex-wrap:wrap;padding-block:14px}
-.top b{font:600 22px Jost,sans-serif}nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:-6px}nav a{color:inherit;text-decoration:none;padding:10px 6px;font-weight:500}nav a:hover{text-decoration:underline}
+.top b{font:600 clamp(28px,8vw,32px)/1.2 Jost,sans-serif;white-space:nowrap}nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:-6px}nav a{color:inherit;text-decoration:none;padding:10px 6px;font-weight:500}nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end;gap:24px;padding-block:20px 0}
 .hero h1{color:#fff}.hero>div{padding-bottom:clamp(28px,5vw,72px);align-self:center}.hero p{margin:18px 0 26px;font-size:19px;max-width:34em}
 .hero svg{display:block;width:100%;height:auto}
@@ -56,7 +56,7 @@ footer{text-align:center;padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:480px){nav{gap:0 3px}nav a{font-size:14.5px;padding-inline:4px}ol,form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="navy"><div class="band top"><a href="#giris" class="logo"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M20 4v5" stroke="#95eed2" stroke-width="4" stroke-linecap="round"/><path d="M6 30q5-4 5-13a9 9 0 0 1 18 0q0 9 5 13z" fill="#ff66c4"/><path d="M15 33a5 5 0 0 0 10 0z" fill="#95eed2"/></svg><b data-ad>Antikyol Özel Ders</b></a><nav aria-label="Bölümler"><a href="#dersler">Dersler</a><a href="#hakkimda">Hakkımda</a><a href="#sorular">Sorular</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a></nav></div>
+<header class="navy"><div class="band top"><a href="#giris" class="logo"><svg viewBox="0 0 40 40" width="46" height="46" style="flex:none" aria-hidden="true"><path d="M20 4v5" stroke="#95eed2" stroke-width="4" stroke-linecap="round"/><path d="M6 30q5-4 5-13a9 9 0 0 1 18 0q0 9 5 13z" fill="#ff66c4"/><path d="M15 33a5 5 0 0 0 10 0z" fill="#95eed2"/></svg><b data-ad>Antikyol Özel Ders</b></a><nav aria-label="Bölümler"><a href="#dersler">Dersler</a><a href="#hakkimda">Hakkımda</a><a href="#sorular">Sorular</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a></nav></div>
 <div class="band hero" id="giris"><div><h1>Doğru anlatılınca her ders bambaşka</h1><p>İlkokul, ortaokul ve lise öğrencilerine birebir ders. Eksikleri birlikte bulur, çocuğuna özel bir planla kapatırız.</p><a class="btn" href="#iletisim">Bize ulaşın</a></div>
 <svg viewBox="0 0 640 520" role="img" aria-label="Pencere önünde lambası yanan, üzerinde açık defter ve kitaplar olan çalışma masası">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#95eed2"/><stop offset="1" style="stop-color:#e4fbf4"/></linearGradient><clipPath id="c"><rect x="70" y="40" width="270" height="250" rx="8"/></clipPath></defs>

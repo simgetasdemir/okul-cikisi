@@ -8,6 +8,7 @@ Hepsi `index.html` içinde:
 
 - **Sitenin adı:** `AD`
 - **WhatsApp numarası:** `WHATSAPP` (ülke koduyla, yalnızca rakam). Boşken form mesajı gösterir ama WhatsApp'ı açmaz.
+- **Google Ads dönüşümleri:** `DONUSUM` (boşken kapalı)
 - **Blog yazıları:** `POSTS` listesi
 - **Dersler:** "Yeni ders eklemek için" notunun altındaki başlık ve kart grubu
 

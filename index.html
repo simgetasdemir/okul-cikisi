@@ -52,6 +52,7 @@ a.btn[href="#iletisim"]{font-size:28px;min-height:68px;padding:14px 40px}
 .hiz{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.hiz li{background:var(--mint);padding:8px 16px;font-weight:500}
 .fee p{flex:1 1 300px}
 @keyframes nefes{50%{transform:scale(1.12)}}a.btn[href="#iletisim"]{animation:nefes 1.8s ease-in-out infinite}a.btn[href="#iletisim"]:hover{animation-play-state:paused}@media(prefers-reduced-motion:reduce){a.btn[href="#iletisim"]{animation:none}}
+#cerez{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px 16px;background:#fff;color:var(--ink);border-top:3px solid var(--navy);font-size:15px}#cerez[hidden]{display:none}#cerez p{margin:0;flex:0 1 520px}#cerez button{min-height:44px;padding:8px 18px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:600 15px Poppins,sans-serif;cursor:pointer}
 footer{text-align:center;padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}}
@@ -97,11 +98,20 @@ footer{text-align:center;padding-block:24px;font-size:15px;color:var(--mut)}
 <main id="blog-view" class="band" hidden></main><dialog id="pencere" aria-labelledby="pb"><div class="bh"><h2 id="pb">Bize ulaşın</h2><button type="button" id="kapat" aria-label="Kapat">×</button></div><p class="kisa">Formu doldur, mesajın WhatsApp’ta hazır açılsın. Ya da doğrudan yaz: <a href="https://wa.me/905417332722" target="_blank" rel="noopener">0541 733 27 22</a></p>
 <form id="f"><label for="ad">Adın<input id="ad" required maxlength="80" autocomplete="name"></label><label for="sinif">Sınıf ya da seviye<input id="sinif" required maxlength="40" placeholder="Örneğin 8. sınıf"></label><label for="ders" class="w">Ders<select id="ders"><option>Matematik</option><option>İngilizce</option><option>Almanca</option><option>Felsefe</option><option>Birden fazla ders</option><option>Diğer</option></select></label><label for="yer" class="w">Tercih ettiğin ders şekli<select id="yer"><option>Fark etmez</option><option>Yüz yüze (Ataşehir)</option><option>Online</option></select></label><label for="mesaj" class="w">Hedefin ve uygun saatlerin<textarea id="mesaj" maxlength="600"></textarea></label><div class="w"><button class="btn">WhatsApp mesajını hazırla</button><p id="son" role="status" style="margin-top:14px;overflow-wrap:anywhere"></p></div></form></dialog>
 <footer class="band"><span data-ad>Antikyol Özel Ders</span>, Simge Konuk. İlkokul, ortaokul ve lise için birebir ders.<br>WhatsApp: <a href="https://wa.me/905417332722" style="color:inherit">0541 733 27 22</a></footer>
+<div id="cerez" role="region" aria-label="Çerez izni" hidden><p>Reklamlarımızın işe yarayıp yaramadığını ölçmek için Google çerezi kullanmak istiyoruz. İzin veriyor musun?</p><button type="button" value="evet">İzin ver</button><button type="button" value="hayir">İstemiyorum</button></div>
 <script>{
 const AD='Antikyol Özel Ders'; // Sitenin adı: değiştirince üstte, altta ve sekmede değişir
 document.querySelectorAll('[data-ad]').forEach(e=>e.textContent=AD);
 const WHATSAPP='905417332722'; // Ülke koduyla, yalnızca rakam: 905xxxxxxxxx
+const DONUSUM={whatsapp:'',pencere:''}; // Google Ads send_to değerleri: 'AW-123456789/AbCdEf'. İkisi de boşken reklam kodu ve çerez sorusu çalışmaz.
 const $=i=>document.getElementById(i);
+// Reklam kodu yalnızca ziyaretçi çereze izin verirse yüklenir.
+const AW=(DONUSUM.whatsapp||DONUSUM.pencere).split('/')[0];
+const izin=v=>{try{return v?localStorage.setItem('cerez',v):localStorage.getItem('cerez')}catch{return null}};
+function etiket(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',AW);const e=document.createElement('script');e.async=true;e.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.append(e)}
+const say=k=>{if(window.gtag&&DONUSUM[k])gtag('event','conversion',{send_to:DONUSUM[k]})};
+if(AW){if(izin()==='evet')etiket();else if(!izin()){$('cerez').hidden=false;$('cerez').addEventListener('click',e=>{const v=e.target.value;if(!v)return;izin(v);$('cerez').hidden=true;if(v==='evet')etiket()})}}
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="https://wa.me/"]'))say('whatsapp')});
 const art=(bg,x)=>`<svg viewBox="0 0 300 150" aria-hidden="true"><path fill="${bg}" d="M0 0h300v150H0z"/>${x}</svg>`;
 // Yeni yazı eklemek için listenin başına bir kayıt ekle. "## " ile başlayan satır ara başlık olur.
 const POSTS=[
@@ -122,7 +132,7 @@ function dalga(){const w=K.clientWidth,h=K.clientHeight,b=Math.max(360,w/2.5),y=
 function adim(t){const g=Math.min(50,t-son0);son0=t;if(!dur&&!az.matches&&birim){kay=(kay+g*.07)%birim;T.setAttribute('startOffset',(birim-kay).toFixed(1))}requestAnimationFrame(adim)}
 for(const[e,v]of[['pointerenter',true],['pointerleave',false]])K.parentNode.addEventListener(e,x=>dur=v&&x.pointerType==='mouse');
 const kr=new ResizeObserver(dalga);kr.observe(K);document.fonts?.ready.then(dalga);requestAnimationFrame(adim);
-const P=$('pencere'),ac=()=>{if(!P.open){P.showModal();$('ad').focus()}};
+const P=$('pencere'),ac=()=>{if(!P.open){say('pencere');P.showModal();$('ad').focus()}};
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#iletisim"]')){e.preventDefault();ac()}else if(e.target===P||e.target.closest('#kapat'))P.close()});
 $('last').innerHTML=POSTS.map(x=>card(x,'h3')).join('');addEventListener('hashchange',route);route();
 $('f').addEventListener('submit',e=>{e.preventDefault();

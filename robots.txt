@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://simgetasdemir.github.io/okul-cikisi/sitemap.xml

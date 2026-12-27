@@ -10,4 +10,5 @@ Hepsi `index.html` içinde:
 - **WhatsApp numarası:** `WHATSAPP` (ülke koduyla, yalnızca rakam). Boşken form mesajı gösterir ama WhatsApp'ı açmaz.
 - **Blog yazıları:** `POSTS` listesi
 - **Dersler:** "Yeni ders eklemek için" notunun altındaki başlık ve kart grubu
-- **Fotoğraf:** `foto.jpg`
+
+Blog yazısı ya da site adresi değişince `node blog-olustur.js` çalıştır (Playwright gerekir): Google'ın okuduğu yazı sayfalarını, `sitemap.xml` ve `robots.txt` dosyalarını yeniden yazar. Site adresi `index.html` içindeki `canonical` satırından okunur.
